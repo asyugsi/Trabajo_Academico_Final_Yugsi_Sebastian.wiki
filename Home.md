@@ -35,7 +35,7 @@ De este dataset se hará uso de las columnas: Arome, Flavor, Aftertaste, Acidity
 
 **2. Dataset SQL**
 
-Se escribirá un script que genere un dataset de 5000 registros en formato de tabla de base de datos SQL. Dicho dataset constará de las siguientes columnas: Region, Altitude, Productor, Price. La descripción detallada del código implementado para este script estará disponible en el notebook correspondiente.    
+Se escribirá un script que genere un dataset de 5000 registros en formato de tabla de base de datos SQL con el uso de SQLite3. Dicho dataset constará de las siguientes columnas: Region, Altitude, Productor, Price. La descripción detallada del código implementado para este script estará disponible en el notebook correspondiente.    
 
 Se crea el entorno virtual dentro de la carpeta TAFE_Yugsi_Sebastian, en este caso se especifica la versión 3.11 de python dado que esta versión presenta menos incompatibilidades con librerías a utilizar. Así mismo, se activa el entorno para empezar con la instalación de jupyterlab:
 
