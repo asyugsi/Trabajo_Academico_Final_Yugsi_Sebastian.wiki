@@ -1,5 +1,5 @@
 # Trabajo académico final: Genera una aplicación de Inteligencia Artificial que use librerías de software libre a través de herramientas colaborativas
-## Tema: Modelo de basado en regresión para la predicción de precios del café según su calidad y atributos
+## Tema: Modelo de IA basado en regresión para la predicción de precios del café según su calidad y atributos
 
 ### Introducción
 
