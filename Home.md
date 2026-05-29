@@ -168,9 +168,15 @@ Antes de pasar a la división de datos para entrenamiento y evaluación del mode
 
 <img width="498" height="150" alt="image" src="https://github.com/user-attachments/assets/84af6b42-1c1f-4dd9-9f99-36cedc01940c" />
 
-A continuación preparamos los datos, en este caso, se crea un nuevo dataframe a partir del dataframe final, esto con el fin de añadir añade una nueva columna que representa a la columna "Quality" la cual continene la clasificación de las muestras pero en formato string y esto provocaría problemas en el entrenamiento del modelo. Por lo tanto, se mapea dicha información en valores numéricos, teniendo como resultado: valor de 3 para el café "Excepcional", 2 para "Excelente", 1 para "Bueno" y 0.5 para "Comercial".
+A continuación, preparamos los datos mapeando aquellas columnas que contienen valores de tipo string, en este caso, serías las columnas "Quality", "Region", "Productor", creando así nuevas columnas añadidas al dataframe final "df_final": "Quality_map", "Productor_map" y "Region_map". Este mapeo servirá para involucrar a las columnas que contienen valores de tipo string pero que representan factores importamtes al momento de predecir el precio del café, ya que el precio podría variar según la provincia en donde fue cultivada la planta de café, así también el renombre del productor y la clasificación de calidad que tuvo la muestra después de la cata. Una vez culminado el manejo del dataframe final, se procede a exportar en formato csv con herramientas de Pandas. 
 
-Una vez realizado el mapeo, se define el dataframe X quitando las columnas que contienen otra información en formato string: "Region", "Productor", "Quality", además de quitar "Precio_final" dado que esta columna es nuestro objetivo, es decir nuestra "y". En seguida, se dividen los datos para "train" y "test", en este punto se define la regla 20% de los datos para evaluar el modelo (test) y 80% de los datos para el entrenamiento del modelo (train).
+<img width="1044" height="445" alt="image" src="https://github.com/user-attachments/assets/331d9be6-55f4-4610-803c-7b694c7d2aae" />
+
+Una vez realizado el mapeo, se define el dataframe X quitando las columnas que contienen la información en formato string: "Region", "Productor", "Quality", además de quitar "Precio_final" dado que esta columna es nuestro objetivo, es decir nuestra "y". 
+
+<img width="943" height="106" alt="image" src="https://github.com/user-attachments/assets/14c521b3-4b2d-4fe9-a568-c308fbec6e94" />
+
+En seguida, se dividen los datos para "train" y "test", en este punto se define la regla 20% de los datos para evaluar el modelo (test) y 80% de los datos para el entrenamiento del modelo (train).
 
 <img width="990" height="227" alt="image" src="https://github.com/user-attachments/assets/18421656-98f9-422d-a8ca-24044dde6067" />
 
@@ -210,9 +216,51 @@ En la imagen anterior se puede observar cómo los puntos rojos que representan l
 
 **Precio del café por provincia**
 
-Para esta gráfica se hace uso de la librería Bokeh en su función de "hbar" es decir, para la creación de barras horizontales. Esta gráfica tiene el fin de proyectar la tendencia de los precios 
+Para esta gráfica se hace uso de la librería Bokeh en su función de "hbar" es decir, para la creación de barras horizontales. Esta gráfica tiene el fin de proyectar la tendencia de los precios del café por cada provincia, esto en forma promedio.
+
+<img width="842" height="369" alt="image" src="https://github.com/user-attachments/assets/0c3549d2-6e48-42bb-99ef-1118e3c02bc8" />
+
+<img width="902" height="511" alt="image" src="https://github.com/user-attachments/assets/937aee6c-dcff-4a75-99ab-54f63c92686f" />
+
+Lo que la gráfica muestra es que, en promedio, el café sobrepasa el precio de los $10 en todas las provincias, pero solo el café de Sucumbíos, Orellana y El Oro llegan a sobrepasar los $12, por lo que en estas provincias existen mayores muestras de café que llegan a ser "excepcional" o considerado también de especialidad y mayor cantidad de cafés con categoría de excelente. Traducido en términos de cata, estas 3 provincias obtuvieron mayores puntuaciones totales.
+
+**Calidad del café**
+
+Esta gráfica construida en forma de pastel, se hace uso nuevamente de bokeh, con el fin de obtener la visualización de la proporción de la calidad de café de todas las muestras tomadas.
+
+<img width="705" height="696" alt="image" src="https://github.com/user-attachments/assets/4e9ef321-b762-4021-973e-3b184ff39b6d" />
+
+<img width="655" height="715" alt="image" src="https://github.com/user-attachments/assets/facc34d3-e5df-4332-9262-b33612f64cfe" />
+
+Lo que transmite esta gráfica es que de todas las muestras la mayor parte fueron consideradas "Bueno", luego predomina el café considerado "Comercial" el cual tiene la puntuación más baja dentro de la cata de café, posterior se tiene a la categoría "Excelente" y solo 3 muestras fueron consideradas "Excepcional" por lo que no se logra distinguir en el diagrama de pastel, pero si en la tabla inferior.
+
+"Gráfica interactiva con PgyWalker"
+
+Para utilizar pgywalker para la elaboración de una gráfica tipo PowerBI la cual es además interactiva, se debe garantizar que los datos sean enteros, flotantes o tipo string, en este caso, se tenía datos de tipo "str" lo cual estaba dando errores al momento de ejecutar pgywalker. Así mismo, se ejecuta la extensión correspondiente para el uso de widgets lo cual permitirá visualizar correctamente la gráfica interactiva.
+
+<img width="702" height="135" alt="image" src="https://github.com/user-attachments/assets/d1967933-9c54-438c-ae57-8768c0ca3378" />
+ 
+Se ejecuta pgywalker haciendo uso de HTML para la correcta visualización:
+
+<img width="1021" height="134" alt="image" src="https://github.com/user-attachments/assets/370ba219-4121-4d60-a9c2-39f4d9d74e86" />
+
+Se eligen los ejes para obtener las gráficas correspondientes, en este caso se elige para el eje X a "Region" y "Quality" y como eje Y "Precio_final":
+
+<img width="1275" height="659" alt="image" src="https://github.com/user-attachments/assets/644761ef-9736-42e0-a079-f7d337656d41" />
+
+<img width="1066" height="419" alt="image" src="https://github.com/user-attachments/assets/5938973a-cbad-409c-b1e3-3fae117f078c" />
+
+La gráfica anterior muestra el precio promedio que tiene el café según su calidad y en cada una de las provincias trabajadas. Se observa que en la provincia del El Oro y Sucumbíos existen las variedades que obtuvieron la categoría de "Excepcional". Las demás provincias mantienen valores similares en cada categoría de calidad.
 
 ### Conclusiones
+
+Según los datasets con los que se realizó este proyecto, se evidencia que en la provincia de El Oro y Sucumbíos existen muestras de café que llegan a considerarse de especialidad por entrar a la categoría de "Excepcional", lo que llega a traducirse en mayor costo en el mercado. Sin embargo, los precios no dependen únicamente de la provincia dónde se plantó el café, ni de la categoría a la que pertenece (aunque tengan gran influencia en los precios a la venta) sino también de otros factores como la altitud en la que se cultivó la planta, el productor que provee la matería prima con su precio referencial. En la práctica, existen otros factores los cuales están fuera del alcance del proyecto.
+
+De las 5000 muestras de café, 3596 fueron catalogadas como "Bueno" es decir una calidad intermedia, seguida de 1086 muestras catalogadas como "Comercial", las cuales a su vez presentan las menores puntuaciones y los menores precios en todas las provincias. Sigue la categoría "Excelente" con 315 muestras que obtuvieron esta denominación y, por último, solo 3 muestras que llegaron a considerarse de especialidad por llegar a la categoría de "Excepcional".
+
+El modelo de regresión "Random Forest Regressor" fue capaz de alcanzar una precisión aproximada del 95% para la predicción de los precios que puede llegar a tener el café dependiendo de los diferentes parámetros tratados en este proyecto. Para que los datos no fueran del todo predecibles que alcancen precisiones próximos al 100%, y tratando de representar los otros factores, se añadió ruido a los precios finales reales.
+
+El uso de gráficas permitieron interpretar las relaciones que existen entre los diferentes factores que influyen en el precio del café, así como también, visualizar cómo las predicciones tratan de acercarse a los valores reales.
 
 ### Referencias
 
