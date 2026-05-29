@@ -3,7 +3,7 @@
 
 ### Introducción
 
-El presente trabajo académico final realiza el desarrollo de un modelo de IA del tipo regresión para predecir los precios del café que puede obtener según su calidad. Este trabajo final pone a prueba todos los conocimientos adquiridos a los largo del curso de Herramientas de IA e incorpora investigación propia acerca del tema elegido.
+El presente trabajo académico final realiza el desarrollo de un modelo de IA del tipo regresión para predecir los precios del café que puede obtener según su calidad, geografía y productor. Este trabajo final pone a prueba todos los conocimientos adquiridos a los largo del curso de Herramientas de IA e incorpora investigación propia acerca del tema elegido.
 
 La implementación sigue el proceso estándar que tienen otros proyectos de implementación de modelos de IA, el cual es: adquisición de datasets, depuración y manejo de los datos, declaración del modelo de IA escogido, entrenamiento y evaluación del modelo, y a esto se añaden gráficas para la interpretación de la información tratada.
 
